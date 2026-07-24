@@ -56,11 +56,13 @@ actions:
 {{end}}
 
 {{ if ne $architecture "amd64" }}
-  - action: apt
+  - action: run
     chroot: true
-    description: install android GSI
-    packages:
-      - android-system-gsi-30:arm64=11.0.0+r46.20230620.ubports.369+git20230620184612.ab801f1.bookworm.production
+    description: download android GSI (pinned r46)
+    command: |
+      wget -O /tmp/android-system-gsi-30.deb "https://production.repo.droidian.org/pool/main/a/android-system-gsi-30-bin/android-system-gsi-30_11.0.0%2Br46.20230620.ubports.369%2Bgit20230620184612.ab801f1.bookworm.production_arm64.deb"
+      dpkg -i /tmp/android-system-gsi-30.deb
+      rm -f /tmp/android-system-gsi-30.deb
 {{end}}
 
   - action: apt
