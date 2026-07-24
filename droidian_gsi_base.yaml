@@ -60,7 +60,7 @@ actions:
     chroot: true
     description: install android GSI
     packages:
-      - android-system-gsi-{{ $apilevel }}:arm64
+      - android-system-gsi-30:arm64=11.0.0+r46.20230620.ubports.369+git20230620184612.ab801f1.bookworm.production
 {{end}}
 
   - action: apt
